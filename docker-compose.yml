@@ -1,0 +1,50 @@
+services:
+  # BANCO DE DADOS
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: db_parvi_test
+    ports:
+      - "3307:3306" # 3307 na máquina, 3306 no container
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # BACKEND (NestJS)
+  backend:
+    build: ./backend
+    container_name: nest_api
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - ./backend/public/upload:/app/public/upload
+    environment:
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASSWORD=root_password
+      - DB_NAME=db_parvi_test
+    depends_on:
+      - db
+
+  # FRONTEND (Angular)
+  frontend:
+    build: ./frontend
+    container_name: angular_web
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NODE_OPTIONS=--max-old-space-size=4096 # Dá 4GB para o Node
+      - NG_CLI_ANALYTICS=false
+    command: npx ng serve --host 0.0.0.0 --port 3000
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
