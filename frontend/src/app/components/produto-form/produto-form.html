@@ -1,0 +1,122 @@
+<div class="modal-overlay" (click)="close.emit()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="modal-body">
+
+        <div class="form-group">
+          <label>Marca</label>
+          <select 
+            class="form-select"
+            [(ngModel)]="formProd.marca" 
+            [compareWith]="compareObjects" 
+            (ngModelChange)="onMarcaChange($event)" 
+            name="marca">
+            <option [ngValue]="formProd.marca" disabled>
+              {{ formProd.marca.nome || 'Selecione uma marca' }}
+            </option>
+            @for (m of marcas; track m.codigo) {
+              <option [ngValue]="m">{{ m.nome }}</option> 
+            }
+          </select>
+        </div>
+  
+        <div class="form-group">
+          <label>Loja</label>
+          <select 
+            class="form-select"
+            [(ngModel)]="formProd.loja" 
+            [compareWith]="compareObjects" 
+            name="loja"
+            [disabled]="lojasFiltradas.length === 0">
+            <option [ngValue]="formProd.loja" disabled>
+              {{ formProd.loja.nome || 'Selecione a loja' }}
+            </option>
+            @for (l of lojasFiltradas; track l.loja.codigo) {
+              <option [ngValue]="l.loja">{{ l.loja.nome }}</option>
+            }
+          </select>
+        </div>
+  
+        <div class="form-group">
+          <label for="modelo">Modelo</label>
+          <input type="text" class="form-input" [(ngModel)]="formProd.modelo" name="modelo" required placeholder="Informe o modelo">
+        </div>
+  
+        <div class="form-group">
+          <label for="versao">Versão</label>
+          <input type="text" class="form-input" [(ngModel)]="formProd.versao" name="versao" required placeholder="Informe a versão">
+        </div>
+  
+        <div class="form-group">
+          <label for="ano">Ano Fabricação/Modelo</label>
+          <input type="text" class="form-input" [(ngModel)]="formProd.ano" name="ano" required placeholder="Selecione o setor para qual o serviço foi realizado">
+        </div>
+        
+        <div class="form-group">
+          <label for="quilometragem">Quilometragem</label>
+          <div class="input-container">
+            <input type="text" [(ngModel)]="formProd.quilometragem" name="quilometragem" class="form-input" placeholder="Informe a quilometragem">
+            <span class="unit-badge">KM</span>
+          </div>
+        </div>
+  
+        <div class="form-group">
+          <label for="valor">Valor</label>
+          <div class="input-container">
+            <span class="unit-badge">R$</span>
+            <input type="text" [(ngModel)]="formProd.valor" name="valor" class="form-input" placeholder="Informe o valor">
+          </div>
+        </div>
+  
+        <div class="form-group">
+          <label for="descricao">Descrição</label>
+          <textarea 
+            class="form-textarea"
+            name="descricao" 
+            id="descricao" 
+            rows="10" 
+            [(ngModel)]="formProd.descricao" 
+            placeholder="Descrição"> 
+          </textarea>
+        </div>
+
+        <div class="preview-imagens">
+          @for (img of formProd.imagens; track img.path) {
+            <img [src]="img.url" width="80">
+          }
+        </div>
+  
+        <div class="form-group">
+          <label for="">Upload imagens</label>
+          <app-image-upload (onImagesChanged)="handleImages($event)"></app-image-upload>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+        <div>
+          @if (formProd.codigo) {
+            <button type="button" class="btn-delete" (click)="onDelete()">Excluir</button>
+          }
+        </div>
+        <div>
+          <button type="button" class="btn-cancel" (click)="close.emit()">Cancelar</button>
+          <button type="submit" class="btn-save">Salvar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  @if (isConfirmDialogOpen) {
+    <div class="modal-overlay confirm-overlay" (click)="cancelDelete()">
+      <div class="modal-content confirm-card" (click)="$event.stopPropagation()">
+        <p>Tem certeza que deseja excluir esse veículo? </p>
+        
+        <div class="confirm-actions">
+          <button type="button" class="btn-confirm-cancel" (click)="cancelDelete()">Cancelar</button>
+          <button type="button" class="btn-confirm-delete" (click)="confirmDelete()">Excluir</button>
+        </div>
+      </div>
+    </div>
+  }
+</div> 

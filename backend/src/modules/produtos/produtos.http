@@ -1,0 +1,26 @@
+### list produtos
+GET http://localhost:3001/produtos
+
+### get produto
+GET http://localhost:3001/produtos/1
+
+### create produto
+POST http://localhost:3001/produtos
+Content-Type: application/json
+
+{
+    "fk_marca": 1,
+    "fk_loja": 1,
+    "modelo": "Dolphin",
+    "versao": "EV 60.5kWh GS (Diamond)",
+    "ano": "2023/2024",
+    "valor": 149800.00,
+    "quilometragem": 5000,
+    "descricao": "Carro elétrico, único dono, acompanha carregador Wallbox."
+}
+
+### update produto
+PATCH http://localhost:3001/produtos/1
+
+### delete produto
+DELETE http://localhost:3001/produtos/3 

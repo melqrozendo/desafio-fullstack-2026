@@ -1,0 +1,19 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* Evita scrolls duplos indesejados */
+  font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box; /* Garante que padding não aumente o tamanho dos elementos */
+}
+
+/* Garante que o Angular Root ocupe todo o espaço */
+app-root {
+  display: block;
+  height: 100%;
+  width: 100%;
+}

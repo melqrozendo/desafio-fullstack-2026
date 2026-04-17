@@ -1,0 +1,4 @@
+.preview-list { display: flex; gap: 10px; margin-top: 10px; }
+.preview-item { position: relative; width: 80px; height: 80px; }
+.preview-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.preview-item button { position: absolute; top: -5px; right: -5px; background: red; color: white; border-radius: 50%; border: none; cursor: pointer; }

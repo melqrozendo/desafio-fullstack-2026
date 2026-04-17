@@ -1,0 +1,13 @@
+<div class="upload-container">
+    <label>Imagens (Máx 3 .png):</label>
+    <input type="file" (change)="onFileSelected($event)" accept=".png" multiple [disabled]="selectedImages().length >= 3">
+
+    <div class="preview-list">
+    @for (img of selectedImages(); track $index) {
+        <div class="preview-item">
+        <img [src]="img.preview" alt="Preview">
+        <button type="button" (click)="removeImage($index)">x</button>
+        </div>
+    }
+    </div>
+</div>

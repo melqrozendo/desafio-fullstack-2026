@@ -1,0 +1,19 @@
+### list marcas
+GET http://localhost:3001/marcas
+
+### get marca
+GET http://localhost:3001/marcas/2
+
+### create marca
+POST http://localhost:3001/marcas
+Content-Type: application/json
+
+{
+    "nome": "Volkswagen"
+}
+
+### update marca 
+PATCH http://localhost:3001/marcas/1
+
+### delete marca
+DELETE http://localhost:3001/marcas/3 

@@ -1,0 +1,47 @@
+<div class="main-layout">
+  <aside class="sidebar" [class.closed]="isCollapsed">
+    
+    <div class="header-sidebar">
+      <div class="logo" (click)="isCollapsed = !isCollapsed" style="cursor:pointer">
+        <img [src]="isCollapsed ? 'img/logo-close.png' : 'img/logo-open.png'" alt="logo-img">
+      </div>
+      <div class="menu">
+        <p>Menu</p>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li>
+          <button class="btn-nav" routerLink="/produtos" routerLinkActive="active">
+            <fa-icon [icon]="iconHome"></fa-icon>
+            <span>Home</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="footer-sidebar">
+      <div class="section-admin">
+        <button class="btn-admin">
+          <div class="content-admin">
+            <fa-icon [icon]="iconUser" class="icon-user"></fa-icon> <span>Admin</span>
+          </div>
+          <fa-icon [icon]="iconSettings" class="icon-settings"></fa-icon>
+        </button>
+      </div>
+  
+      <div class="section-sair">
+        <button class="btn-exit">
+          <fa-icon [icon]="iconExit" class="icon-exit"></fa-icon>
+          <span>Sair</span>
+        </button>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="content-area">
+    <router-outlet></router-outlet>
+  </main>
+</div>

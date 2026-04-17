@@ -1,0 +1,25 @@
+### list marcas-lojas
+GET http://localhost:3001/marcas-lojas
+
+### get marca-loja
+GET http://localhost:3001/marcas-lojas/1
+
+### create marca-loja
+POST http://localhost:3001/marcas-lojas
+Content-Type: application/json
+
+{
+    "fk_marca": 1,
+    "fk_loja": 8
+}
+
+### update marca-loja 
+PATCH http://localhost:3001/marcas-lojas/3
+Content-Type: application/json
+
+{
+    "fk_loja": 3
+}
+
+### delete marca-loja
+DELETE http://localhost:3001/marcas-lojas/9

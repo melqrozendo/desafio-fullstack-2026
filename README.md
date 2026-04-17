@@ -1,7 +1,7 @@
 # Desafio Fullstack Grupo Parvi
 A aplicação consiste em um sistema de gerenciamento de produtos(Veículos), marcas e lojas, focado em performance, tipagem forte e escalabilidade.
 
-![Home Page](./desafio-img/page-home-open.png)
+![Home Page](https://github.com/melqrozendo/desafio-fullstack-2026/blob/desafio/MELQUISEDEQUE/desafio-img/page-home-open.PNG)
 
 ## 🛠 Tech Stack
 
@@ -64,7 +64,7 @@ O TypeORM está configurado para gerenciar as entidades e a sincronização com 
 Foram implementados testes unitários para validar o comportamento dos controllers e services. Para executar e verificar a cobertura:
 Obs: Uso da ferramenta no VsCode REST Client
 
-![Teste Page](./desafio-img/teste-nestjs-controller.png)
+![Teste Page](https://github.com/melqrozendo/desafio-fullstack-2026/blob/desafio/MELQUISEDEQUE/desafio-img/teste-nestjs-controller.PNG)
 
 ```bash
 # Executar dentro da pasta /backend

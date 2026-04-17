@@ -1,0 +1,19 @@
+### list lojas
+GET http://localhost:3001/lojas
+
+### get loja
+GET http://localhost:3001/lojas/1
+
+### create loja
+POST http://localhost:3001/lojas
+Content-Type: application/json
+
+{
+    "nome": "Bremen João Pessoa"
+}
+
+### update loja 
+PATCH http://localhost:3001/lojas/1
+
+### delete loja
+DELETE http://localhost:3001/lojas/3

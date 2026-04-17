@@ -1,0 +1,67 @@
+<div class="container">
+  <div class="header-actions">
+    <button class="btn-add" (click)="openModal()">
+      <fa-icon [icon]="iconPlus"></fa-icon>
+      <span>Adicionar veículo</span>
+    </button>
+  </div>
+
+  <div class="grid-container">
+    @for (prod of produtos(); track prod.codigo) {
+      <div class="card-veiculo">
+        <div class="card-image">
+          @if (prod.imagens && prod.imagens.length > 0) {
+            <img [src]="prod.imagens[0].url" alt="Foto do veículo">
+          } @else {
+            <div class="no-photo">Sem foto</div>
+          }
+        </div>
+
+        <div class="card-content">
+          <div class="card-header">
+            <h3>{{ prod.modelo }}</h3>
+            <div class="model">
+              <span>{{ prod.ano }} {{ prod.quilometragem }} Km</span>
+            </div>
+          </div>
+
+          <div class="card-details">
+            <p class="versao">{{ prod.versao }}</p>
+          </div>
+
+          <div class="card-location">
+            <fa-icon [icon]="iconLocation"></fa-icon>
+            <small><strong>{{ prod.loja.nome }}</strong></small>
+          </div>
+
+          <div class="card-price">
+            {{ prod.valor | currency:'BRL' }}
+          </div>
+
+          <!-- <p class="card-description">{{ prod.descricao }}</p> -->
+          
+          <div class="card-footer">
+            <button class="btn-edit" (click)="openModal(prod)">
+              <fa-icon [icon]="iconSettings"></fa-icon>
+            </button>
+            <button class="btn-buy">
+              <fa-icon [icon]="iconCart"></fa-icon>
+              <span>Comprar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">Nenhum veículo encontrado.</div>
+    }
+  </div>
+
+  @if (isModalOpen()) {
+    <app-produto-form 
+      [produto]="selectedProduto()" 
+      (close)="closeModal()"
+      (save)="handleSave()">
+    </app-produto-form>
+  }
+</div>
+  

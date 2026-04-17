@@ -1,0 +1,20 @@
+@if (ns.isOpen()) {
+  <div class="notif-overlay" (click)="ns.close()">
+    <div class="notif-card" [class.error]="ns.isError()" (click)="$event.stopPropagation()">
+      
+      <button class="btn-close-notif" (click)="ns.close()">
+        <fa-icon [icon]="iconClose"></fa-icon>
+      </button>
+
+      <div class="icon-container">
+        @if (ns.isError()) { 
+          <fa-icon [icon]="iconError" class="icon-error"></fa-icon> 
+        } @else { 
+          <fa-icon [icon]="iconSuccess" class="icon-success"></fa-icon> 
+        }
+      </div>
+
+      <p>{{ ns.message() }}</p>
+    </div>
+  </div>
+}

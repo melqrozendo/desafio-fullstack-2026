@@ -1,0 +1,14 @@
+### list produtos-img
+GET http://localhost:3001/produtos-img
+
+### get produto-img
+GET http://localhost:3001/produtos-img/1
+
+### create produto-img
+POST http://localhost:3001/produtos-img
+
+### update produto-img
+PATCH http://localhost:3001/produtos-img/1
+
+### delete produto-img
+DELETE http://localhost:3001/produtos-img/3

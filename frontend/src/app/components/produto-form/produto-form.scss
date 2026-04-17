@@ -1,0 +1,177 @@
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 450px;
+  width: 90%;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+  h2 { margin-bottom: 20px; color: #000; font-size: 1.3rem; }
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #000;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 10px;
+    background: none; // Fundo removido
+    border: 1px solid #ccc; // Borda básica
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #000;
+    outline: none; // Remove o contorno padrão do navegador
+
+    &:disabled { 
+      opacity: 0.6; 
+      cursor: not-allowed; 
+    }
+  }
+
+  .form-textarea { 
+    resize: vertical; 
+    min-height: 80px; 
+  }
+}
+
+.input-container {
+  display: flex;
+  align-items: stretch;
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  overflow: hidden;
+
+  .unit-badge {
+    background: #f1f5f9;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    color: #000;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-right: 1px solid #ccc;
+    border-left: 1px solid #ccc;
+  }
+
+  .form-input {
+    border: none;
+    background: none;
+  }
+}
+
+// ---- Ações do Modal (Separação dos botões)
+
+.modal-actions {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #ccc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .btn-delete {
+    background: #C11010;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .btn-cancel {
+    background: none;
+    color: #79747E;
+    border: 1px solid #79747E;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-right: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .btn-save {
+    background: #006B54;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+}
+
+// ---- Modal de Notificação
+.confirm-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10000;
+}
+
+.confirm-card {
+  max-width: 430px;
+  text-align: center;
+  padding: 30px;
+
+  p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 0.85rem;
+  }
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  .btn-confirm-cancel {
+    background: none;
+    color: #79747E;
+    border: 1px solid #79747E;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-right: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .btn-confirm-delete {
+    background: #C11010;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+}
